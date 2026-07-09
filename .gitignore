@@ -1,0 +1,19 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs e arquivos temporarios
+*.log
+tmp/
+temp/
+
+# Dependencias/builds caso o projeto evolua
+node_modules/
+dist/
+build/

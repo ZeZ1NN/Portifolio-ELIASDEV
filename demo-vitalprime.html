@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitalPrime — Vitrine premium de saúde e bem-estar</title>
+<style>
+:root{--p:#083344;--p2:#0e7490;--ac:#22d3ee;--gold:#fbbf24;--bg:#f8fafc;--txt:#0f2733;--mut:#5b7280;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.demo{background:var(--p);color:#a5c8d4;text-align:center;padding:8px;font-size:.82rem}
+.demo a{color:var(--ac);font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 1px 12px rgba(8,51,68,.08);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:900;color:var(--p);font-size:1.22rem}
+.logo span{color:var(--p2)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem}
+nav ul a{color:var(--txt);text-decoration:none}
+nav ul a:hover{color:var(--p2)}
+/* HERO SLIDER */
+.slider{position:relative;height:420px;overflow:hidden;background:var(--p)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;transition:opacity 1s ease;padding:22px}
+.slide.on{opacity:1}
+.slide .inner{max-width:640px}
+.slide .emoji{font-size:3.6rem;margin-bottom:10px;display:inline-block;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.slide h1{font-size:clamp(1.8rem,4.6vw,2.7rem);margin-bottom:12px;line-height:1.15}
+.slide h1 em{font-style:normal;color:var(--ac)}
+.slide p{color:#bfe3ee;margin-bottom:24px}
+.s1{background:linear-gradient(140deg,#083344,#0e7490)}
+.s2{background:linear-gradient(140deg,#0b3a54,#155e75)}
+.s3{background:linear-gradient(140deg,#062c3b,#0a5c74)}
+.btn{display:inline-block;background:var(--ac);color:var(--p);padding:13px 32px;border-radius:12px;text-decoration:none;font-weight:900;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(34,211,238,.4)}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:.25s}
+.dot.on{background:var(--ac);transform:scale(1.3)}
+/* MARQUEE */
+.marquee{background:var(--p);border-block:1px solid rgba(255,255,255,.12);overflow:hidden;padding:12px 0}
+.mtrack{display:flex;gap:44px;white-space:nowrap;animation:mq 22s linear infinite;color:#9fd6e4;font-size:.85rem;font-weight:700}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(30px);transition:.7s ease}
+.rv.on{opacity:1;transform:none}
+section{padding:60px 0}
+h2{text-align:center;color:var(--p);font-size:1.7rem;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:36px}
+/* produtos tilt */
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.prod{background:var(--w);border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 18px rgba(8,51,68,.08);transition:box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.prod:hover{box-shadow:0 20px 44px rgba(8,51,68,.16)}
+.prod .foto{font-size:3.2rem;transform:translateZ(28px);display:inline-block}
+.prod h3{font-size:.98rem;margin:10px 0 2px;transform:translateZ(18px)}
+.prod .sel{color:var(--gold);font-size:.8rem}
+.prod .preco{color:var(--p2);font-weight:900;font-size:1.2rem;margin:6px 0 12px;transform:translateZ(18px)}
+.prod button{background:var(--p);color:#fff;border:none;padding:10px 24px;border-radius:22px;font-weight:800;cursor:pointer;font-size:.84rem;transition:.22s}
+.prod button:hover{background:var(--p2)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.tr{background:var(--w);border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(8,51,68,.07)}
+.tr .ico{font-size:2rem}
+.tr h3{font-size:.95rem;color:var(--p);margin:8px 0 4px}
+.tr p{color:var(--mut);font-size:.84rem}
+/* feedback carousel */
+.fcar{position:relative;max-width:620px;margin:0 auto;background:var(--w);border-radius:18px;padding:34px 56px;box-shadow:0 8px 26px rgba(8,51,68,.1);text-align:center;min-height:190px}
+.fb{display:none}
+.fb.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb .stars{color:var(--gold);font-size:1.05rem}
+.fb p{color:var(--mut);font-style:italic;margin:12px 0 14px}
+.fb .quem{font-weight:800;color:var(--p);font-size:.9rem}
+.seta{position:absolute;top:50%;transform:translateY(-50%);background:var(--p);color:#fff;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;transition:.2s}
+.seta:hover{background:var(--p2)}
+.seta.l{left:10px}.seta.r{right:10px}
+/* cta marketplaces */
+.mkt-cta{background:linear-gradient(130deg,#083344,#0e7490);border-radius:22px;padding:44px;text-align:center;color:#fff}
+.mkt-cta h2{color:#fff}
+.mkt-cta p{color:#bfe3ee;max-width:520px;margin:8px auto 24px}
+.mkts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mkt{padding:13px 28px;border-radius:12px;font-weight:900;font-size:.9rem;border:none;cursor:pointer;transition:.22s;color:#fff}
+.mkt:hover{transform:translateY(-3px)}
+.mkt.ml{background:#ffe600;color:#2d3277}
+.mkt.sh{background:#ee4d2d}
+.mkt.mg{background:#0086ff}
+footer{background:var(--p);color:#a5c8d4;text-align:center;padding:26px;font-size:.85rem;margin-top:34px}
+@media(max-width:700px){nav ul{display:none}.fcar{padding:30px 46px}}
+</style>
+</head>
+<body>
+<div class="demo">💎 DEMO criada por <b>Elias Dev</b> — vitrine premium fictícia · <a href="index.html">ver portfólio</a></div>
+<nav><div class="wrap">
+  <span class="logo">Vital<span>Prime</span></span>
+  <ul><li><a href="#produtos">Produtos</a></li><li><a href="#confianca">Por que nós</a></li><li><a href="#feedback">Clientes</a></li></ul>
+</div></nav>
+
+<!-- HERO SLIDER -->
+<header class="slider" id="slider">
+  <div class="slide s1 on"><div class="inner">
+    <span class="emoji">🩺</span>
+    <h1>Saúde e bem-estar com <em>curadoria premium</em></h1>
+    <p>Produtos selecionados para cuidado pessoal e familiar, com compra protegida nos maiores marketplaces do Brasil.</p>
+    <a class="btn" href="#produtos">Explorar produtos</a>
+  </div></div>
+  <div class="slide s2"><div class="inner">
+    <span class="emoji">🚚</span>
+    <h1>Entrega rápida <em>pelo marketplace</em></h1>
+    <p>Frete e prazo direto no anúncio — transparência total do carrinho até a sua porta.</p>
+    <a class="btn" href="#produtos">Ver ofertas</a>
+  </div></div>
+  <div class="slide s3"><div class="inner">
+    <span class="emoji">⭐</span>
+    <h1>Milhares de clientes <em>satisfeitos</em></h1>
+    <p>Avaliação média 4.9 nas lojas oficiais. Qualidade que a gente faz questão de provar.</p>
+    <a class="btn" href="#feedback">Ver depoimentos</a>
+  </div></div>
+  <div class="dots" id="dots"></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="mtrack" id="mtrack">
+  <span>🛡️ COMPRA PROTEGIDA</span><span>🚚 ENVIO PARA TODO BRASIL</span><span>⭐ AVALIAÇÃO 4.9</span><span>💳 ATÉ 12X SEM JUROS</span><span>📦 CURADORIA VITALPRIME</span><span>🔄 TROCA FÁCIL</span>
+</div></div>
+
+<section id="produtos"><div class="wrap">
+  <div class="rv"><h2>Mais vendidos</h2><p class="sub">Passe o mouse nos cards — efeito tilt 3D como no site real</p></div>
+  <div class="prods">
+    <div class="prod tilt rv"><div class="foto">🩹</div><h3>Kit Primeiros Cuidados</h3><div class="sel">★★★★★ (412)</div><div class="preco">R$ 89,90</div><button>Ver no marketplace</button></div>
+    <div class="prod tilt rv"><div class="foto">🌡️</div><h3>Termômetro Digital Pro</h3><div class="sel">★★★★★ (887)</div><div class="preco">R$ 49,90</div><button>Ver no marketplace</button></div>
+    <div class="prod tilt rv"><div class="foto">💆</div><h3>Massageador Cervical</h3><div class="sel">★★★★★ (1.2k)</div><div class="preco">R$ 159,90</div><button>Ver no marketplace</button></div>
+    <div class="prod tilt rv"><div class="foto">🧘</div><h3>Tapete de Acupressão</h3><div class="sel">★★★★☆ (356)</div><div class="preco">R$ 119,90</div><button>Ver no marketplace</button></div>
+    <div class="prod tilt rv"><div class="foto">💧</div><h3>Umidificador Ultrassônico</h3><div class="sel">★★★★★ (940)</div><div class="preco">R$ 139,90</div><button>Ver no marketplace</button></div>
+    <div class="prod tilt rv"><div class="foto">🩸</div><h3>Medidor de Pressão</h3><div class="sel">★★★★★ (2.1k)</div><div class="preco">R$ 189,90</div><button>Ver no marketplace</button></div>
+  </div>
+</div></section>
+
+<section id="confianca" style="background:#eef6f9"><div class="wrap">
+  <div class="rv"><h2>Por que comprar com a gente</h2><p class="sub">Vitrine própria + segurança dos grandes marketplaces</p></div>
+  <div class="trust">
+    <div class="tr rv"><div class="ico">🛡️</div><h3>Compra protegida</h3><p>Finalização no Mercado Livre, Shopee ou Magalu.</p></div>
+    <div class="tr rv"><div class="ico">🚚</div><h3>Envio pelo anúncio</h3><p>Prazos e fretes exibidos em cada marketplace.</p></div>
+    <div class="tr rv"><div class="ico">⭐</div><h3>Curadoria própria</h3><p>Produtos testados e selecionados para saúde e cuidado.</p></div>
+    <div class="tr rv"><div class="ico">💬</div><h3>Suporte humano</h3><p>Atendimento por WhatsApp antes e depois da compra.</p></div>
+  </div>
+</div></section>
+
+<section id="feedback"><div class="wrap">
+  <div class="rv"><h2>O que dizem os clientes</h2><p class="sub">Carousel automático — igual ao site real</p></div>
+  <div class="fcar rv">
+    <button class="seta l" onclick="mudaFb(-1)">‹</button>
+    <div class="fb on"><div class="stars">★★★★★</div><p>"Chegou super rápido pelo Mercado Livre e a qualidade é excelente. O massageador virou item obrigatório aqui em casa."</p><div class="quem">Renata S. — Curitiba/PR</div></div>
+    <div class="fb"><div class="stars">★★★★★</div><p>"Atendimento no WhatsApp me ajudou a escolher o medidor certo pro meu pai. Cuidado raro hoje em dia."</p><div class="quem">Jorge M. — São Paulo/SP</div></div>
+    <div class="fb"><div class="stars">★★★★★</div><p>"Comprei pela Shopee com cupom da vitrine. Processo transparente do início ao fim, virei cliente."</p><div class="quem">Aline T. — Porto Alegre/RS</div></div>
+    <button class="seta r" onclick="mudaFb(1)">›</button>
+  </div>
+</div></section>
+
+<section><div class="wrap rv">
+  <div class="mkt-cta">
+    <h2>Nossas lojas oficiais</h2>
+    <p>Escolha seu marketplace favorito e compre com a segurança de sempre.</p>
+    <div class="mkts">
+      <button class="mkt ml">Mercado Livre</button>
+      <button class="mkt sh">Shopee</button>
+      <button class="mkt mg">Magalu</button>
+    </div>
+  </div>
+</div></section>
+
+<footer>VitalPrime (marca fictícia) · Site demo por <b>Elias Dev</b> — quer uma vitrine premium? WhatsApp (41) 99142-6973</footer>
+
+<script>
+/* hero slider */
+const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('dots');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dot'+(i===0?' on':'');d.onclick=()=>irSlide(i);dotsEl.appendChild(d);});
+function irSlide(i){
+ cur=i;
+ slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+ document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+setInterval(()=>irSlide((cur+1)%slides.length),5000);
+/* marquee duplicado para loop infinito */
+const mt=document.getElementById('mtrack');mt.innerHTML+=mt.innerHTML;
+/* tilt 3D */
+document.querySelectorAll('.tilt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`perspective(700px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) translateY(-4px)`;
+ });
+ c.addEventListener('mouseleave',()=>{c.style.transform='';});
+});
+/* feedback carousel */
+const fbs=document.querySelectorAll('.fb');let fcur=0;
+function mudaFb(d){
+ fcur=(fcur+d+fbs.length)%fbs.length;
+ fbs.forEach((f,i)=>f.classList.toggle('on',i===fcur));
+}
+setInterval(()=>mudaFb(1),6000);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

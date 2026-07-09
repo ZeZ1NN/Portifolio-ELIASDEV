@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elias Dev — Sites, Sistemas e Design | José Elias</title>
+<meta name="description" content="José Elias — Full Stack Developer. Sites profissionais, sistemas de cadastro, automação e design em Curitiba e região.">
+<style>
+:root{--bg:#05080f;--bg2:#0a0f1d;--card:#0f1729;--line:#1d2a47;--txt:#e8eefb;--mut:#8fa0c0;--c1:#00e5ff;--c2:#7c4dff;--c3:#ff2ec4;--grad:linear-gradient(90deg,#00e5ff,#7c4dff,#ff2ec4)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#bg3d{position:fixed;inset:0;z-index:0;opacity:.55}
+.content{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* NAV */
+nav{position:sticky;top:0;background:rgba(5,8,15,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:50}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.5px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.93rem}
+nav ul a{position:relative;padding:4px 0}
+nav ul a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--grad);transition:.3s}
+nav ul a:hover::after{width:100%}
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;text-align:center;background:radial-gradient(ellipse 55% 45% at 50% 8%,rgba(124,77,255,.22),transparent)}
+.hero .wrap{width:100%}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:7px 18px;font-size:.8rem;color:var(--mut);margin-bottom:26px;background:rgba(15,23,41,.6)}
+.pill b{color:var(--c1)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-1px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--mut);max-width:660px;margin:24px auto 40px;font-size:1.12rem}
+/* 3D BUTTONS */
+.btn{display:inline-block;padding:15px 36px;border-radius:12px;font-weight:800;font-size:.98rem;transition:transform .18s,box-shadow .18s;transform-style:preserve-3d;will-change:transform;margin:6px}
+.btn-p{background:var(--grad);background-size:200% 100%;color:#04070d;animation:gflow 5s linear infinite}
+.btn-p:hover{transform:perspective(600px) translateY(-4px) rotateX(10deg) scale(1.04);box-shadow:0 16px 40px rgba(0,229,255,.35),0 6px 14px rgba(255,46,196,.25)}
+.btn-o{border:1px solid var(--line);background:rgba(15,23,41,.6)}
+.btn-o:hover{transform:perspective(600px) translateY(-4px) rotateX(10deg) scale(1.04);border-color:var(--c1);color:var(--c1);box-shadow:0 12px 30px rgba(0,229,255,.18)}
+@keyframes gflow{to{background-position:200% 0}}
+/* SECTIONS */
+section{padding:96px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;letter-spacing:-.5px}
+h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub2{color:var(--mut);margin:8px 0 46px}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+/* CARDS 3D TILT */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
+.card{background:linear-gradient(160deg,rgba(15,23,41,.94),rgba(10,15,29,.94));border:1px solid var(--line);border-radius:16px;padding:30px;transition:border-color .3s,box-shadow .3s;transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,229,255,.08),transparent 60%);pointer-events:none}
+.card:hover{border-color:var(--c2);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.card .ico{font-size:2rem;margin-bottom:14px;display:inline-block;transform:translateZ(30px)}
+.card h3{font-size:1.15rem;margin-bottom:8px;transform:translateZ(20px)}
+.card p{color:var(--mut);font-size:.93rem;transform:translateZ(12px)}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.8px;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.tag-real{background:rgba(0,229,255,.12);color:var(--c1)}
+.tag-demo{background:rgba(124,77,255,.16);color:#b7a0ff}
+.card .go{display:inline-block;margin-top:18px;font-size:.9rem;font-weight:800;color:var(--c1);transform:translateZ(20px)}
+.card .go:hover{color:var(--c3)}
+/* STATS STRIP */
+.strip{background:rgba(10,15,29,.7);border-block:1px solid var(--line);backdrop-filter:blur(6px)}
+.stats{display:flex;flex-wrap:wrap;gap:44px;justify-content:center;text-align:center;padding:52px 0}
+.stats b{font-size:2.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;color:var(--mut);font-size:.9rem}
+/* ABOUT */
+.about{display:grid;grid-template-columns:280px 1fr;gap:46px;align-items:center}
+.avatar-wrap{perspective:800px}
+.avatar{width:250px;height:250px;border-radius:26px;background:var(--grad);padding:4px;transform-style:preserve-3d;transition:transform .3s;margin:0 auto}
+.avatar:hover{transform:rotateY(12deg) rotateX(-6deg) scale(1.03)}
+.avatar img{width:100%;height:100%;border-radius:23px;object-fit:cover;display:block}
+.about h2{margin-bottom:14px}
+.about p{color:var(--mut);margin-bottom:14px;font-size:1.02rem}
+.about p b{color:var(--txt)}
+.stack{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px}
+.chip{background:rgba(0,229,255,.07);border:1px solid var(--line);color:var(--mut);padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:700;transition:.25s}
+.chip:hover{border-color:var(--c1);color:var(--c1);transform:translateY(-3px)}
+.socials .btn{padding:12px 26px;font-size:.9rem}
+/* BEFORE/AFTER SLIDER */
+.ba-wrap{position:relative;max-width:860px;margin:0 auto;height:430px;border-radius:18px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ba-panel{position:absolute;inset:0}
+.ba-site{position:absolute;inset:0;display:flex;flex-direction:column}
+.ba-label{position:absolute;top:14px;font-size:.72rem;font-weight:900;letter-spacing:1px;padding:6px 14px;border-radius:20px;z-index:2}
+.lb-antes{left:14px;background:#c0c0c0;color:#333;font-family:'Comic Sans MS',cursive}
+.lb-depois{right:14px;background:var(--grad);color:#04070d}
+/* ANTES: estética anos 2000 */
+.ba-antes{z-index:3;overflow:hidden}
+.ba-velho{background:#e8e4d8;font-family:'Comic Sans MS','Segoe UI',cursive;color:#000080}
+.ba-nav1{background:linear-gradient(#7b9dd6,#3a5da8);color:#ff0;text-align:center;font-weight:700;padding:12px;font-size:1rem;text-shadow:1px 1px #000;border-bottom:3px ridge #ccc}
+.ba-marq{background:#000080;color:#0f0;font-family:monospace;font-size:.72rem;padding:5px 0;white-space:nowrap;overflow:hidden}
+.ba-marq span{display:inline-block;animation:marq 9s linear infinite}
+@keyframes marq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.ba-hero1{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px;background:repeating-linear-gradient(45deg,#e8e4d8,#e8e4d8 12px,#ddd8c8 12px,#ddd8c8 24px)}
+.ba-hero1 h4{font-size:1.5rem;color:#800000;text-decoration:underline blink}
+.ba-hero1 p{font-size:.85rem}
+.ba-hero1 u{color:#0000ee;font-size:.85rem;line-height:1.9;cursor:pointer}
+.ba-gif{background:#c0c0c0;border-top:3px outset #fff;text-align:center;padding:9px;font-size:1.1rem;letter-spacing:8px}
+/* DEPOIS: moderno */
+.ba-depois{z-index:1}
+.ba-depois .ba-site{background:radial-gradient(ellipse 70% 60% at 50% 0%,#141d33,#070b14)}
+.ba-nav2{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.ba-logo2{font-weight:800;font-size:.95rem;color:var(--txt)}
+.ba-menu2 i{display:inline-block;width:26px;height:5px;background:var(--line);border-radius:3px;margin-left:6px}
+.ba-hero2{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px;position:relative}
+.ba-orbita{position:absolute;inset:0;pointer-events:none}
+.ba-orb{position:absolute;border-radius:50%;background:var(--grad);opacity:.35;filter:blur(2px);animation:orbf 6s ease-in-out infinite}
+.ba-orb.o1{width:56px;height:56px;top:16%;left:12%}
+.ba-orb.o2{width:34px;height:34px;bottom:20%;right:14%;animation-delay:1.5s}
+.ba-orb.o3{width:22px;height:22px;top:26%;right:26%;animation-delay:3s}
+@keyframes orbf{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.ba-hero2 h4{font-size:1.5rem;font-weight:800;color:var(--txt);position:relative}
+.ba-hero2 p{color:var(--mut);font-size:.88rem;position:relative}
+.ba-cta2{background:var(--grad);color:#04070d;font-weight:800;font-size:.82rem;padding:9px 22px;border-radius:9px;position:relative}
+.ba-cards2{display:flex;gap:10px;justify-content:center;padding:0 20px 20px}
+.ba-cards2 span{flex:1;max-width:130px;height:52px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+/* HANDLE */
+.ba-handle{position:absolute;top:0;bottom:0;z-index:5;width:0}
+.ba-linha{position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--grad);box-shadow:0 0 18px rgba(0,229,255,.8)}
+.ba-botao{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--grad);color:#04070d;font-weight:900;font-size:1.25rem;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,229,255,.5);animation:pulseb 2.4s ease-in-out infinite}
+@keyframes pulseb{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.ba-hint{text-align:center;color:var(--mut);font-size:.9rem;margin-top:18px}
+@media(max-width:640px){.ba-wrap{height:360px}}
+/* CONTACT */
+.contact{text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:.85rem;position:relative;z-index:1;background:rgba(5,8,15,.8)}
+@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr;text-align:center}.stack,.socials{justify-content:center}.socials{display:flex;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<canvas id="bg3d"></canvas>
+<div class="content">
+
+<nav><div class="wrap">
+  <div class="logo">&lt;Elias<span>Dev</span>/&gt;</div>
+  <ul><li><a href="#sobre">Sobre mim</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#transformacao">Antes/Depois</a></li><li><a href="#demos">Demos</a></li><li><a href="#contato">Contato</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="pill">👨‍💻 <b>José Elias</b> · Full Stack Developer · Curitiba/PR</span>
+  <h1>Transformo ideias em<br><em>sites e sistemas que vendem</em></h1>
+  <p class="sub">Desenvolvimento web moderno, sistemas de cadastro e automação, dashboards e design personalizado. Do primeiro rascunho ao site no ar.</p>
+  <a class="btn btn-p" href="#contato">🚀 Pedir orçamento</a>
+  <a class="btn btn-o" href="#demos">Ver demos ao vivo</a>
+</div></header>
+
+<div class="strip"><div class="wrap stats rv">
+  <div><b>10+</b><span>projetos entregues</span></div>
+  <div><b>8</b><span>sistemas em demonstração</span></div>
+  <div><b>100%</b><span>código feito do zero</span></div>
+  <div><b>24h</b><span>resposta rápida</span></div>
+</div></div>
+
+<section id="sobre"><div class="wrap">
+  <div class="about rv">
+    <div class="avatar-wrap"><div class="avatar"><img src="https://avatars.githubusercontent.com/u/258697477?v=4" alt="José Elias — Full Stack Developer"></div></div>
+    <div>
+      <h2>Sobre <span>mim</span></h2>
+      <p>Sou o <b>José Elias</b>, desenvolvedor Full Stack e estudante de <b>Análise e Desenvolvimento de Sistemas pela PUCPR</b>. Crio sites modernos e responsivos e sistemas completos — de cadastro escolar a emissão automática de certificados — sempre com foco em resolver o problema real do cliente.</p>
+      <p>Trabalho com arquitetura limpa, performance e automação: dashboards, integrações, pagamentos e lógica de negócio. Minha filosofia? <b>"Programar não é só escrever código — é resolver problemas e criar possibilidades."</b></p>
+      <div class="stack">
+        <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">C# / .NET</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Figma</span>
+      </div>
+      <div class="socials">
+        <a class="btn btn-p" href="https://www.linkedin.com/in/josé-aparecido-elias-neto-996878393/" target="_blank">💼 LinkedIn</a>
+        <a class="btn btn-o" href="https://github.com/ZeZ1NN" target="_blank">🐙 GitHub</a>
+        <a class="btn btn-o" href="https://www.instagram.com/zeel1as/?hl=pt-br" target="_blank">📸 Instagram</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="servicos" style="padding-top:20px"><div class="wrap">
+  <div class="rv"><h2>Serviços <span>premium</span></h2><p class="sub2">O que eu construo pra sua empresa crescer</p></div>
+  <div class="grid g4">
+    <div class="card tilt rv"><div class="ico">🌐</div><h3>Sites profissionais</h3><p>Sites rápidos, modernos e responsivos que colocam sua empresa no mapa do Google.</p></div>
+    <div class="card tilt rv"><div class="ico">⚙️</div><h3>Sistemas de cadastro</h3><p>Cadastro automático de clientes, alunos, pacientes e produtos — chega de papel e planilha.</p></div>
+    <div class="card tilt rv"><div class="ico">📜</div><h3>Emissão de certificados</h3><p>Certificados personalizados gerados automaticamente para cursos, eventos e treinamentos.</p></div>
+    <div class="card tilt rv"><div class="ico">📊</div><h3>Dashboards e automação</h3><p>Painéis de gestão financeira, estoque e equipamentos com dados em tempo real.</p></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <div class="rv"><h2>Projetos <span>reais</span></h2><p class="sub2">Sistemas e sites que já estão em uso por clientes — aqui em versão demo com dados fictícios</p></div>
+  <div class="grid g3">
+    <div class="card tilt rv"><span class="tag tag-real">EM PRODUÇÃO</span><h3>🎓 MatriTech Pro</h3><p>Sistema completo de matrículas: fluxo guiado por etapas, contrato com assinatura digital, parcelas e controle de usuários por perfil.</p><a class="go" href="demo-cadastro-escolar.html">Testar demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-real">EM PRODUÇÃO</span><h3>📜 CertifiQ</h3><p>Emissor de certificados com código único de validação, registro automático e emissão em lote via planilha.</p><a class="go" href="demo-certificados.html">Testar demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-real">EM PRODUÇÃO</span><h3>💰 FinFlow</h3><p>Gestão financeira com dashboard, fluxo mensal, categorias e quitação de dívidas com progresso visual.</p><a class="go" href="demo-financeiro.html">Testar demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-real">SITE ENTREGUE</span><h3>🏭 Site Escola Técnica</h3><p>Site institucional completo para escola técnica: trilhas de cursos, estrutura, depoimentos e captação de visitas.</p><a class="go" href="demo-escola-tecnica.html">Ver demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-real">SITE ENTREGUE</span><h3>🛍️ VitrineX</h3><p>Loja vitrine com catálogo por categoria e checkout direto no Mercado Livre, Shopee ou Magalu.</p><a class="go" href="demo-vitrinex.html">Ver demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-real">SITE ENTREGUE</span><h3>💎 VitalPrime</h3><p>Vitrine premium com hero slider, marquee, cards 3D e carousel de depoimentos — nível marketplace.</p><a class="go" href="demo-vitalprime.html">Ver demo →</a></div>
+  </div>
+</div></section>
+
+<section id="transformacao"><div class="wrap">
+  <div class="rv"><h2>A <span>transformação</span></h2><p class="sub2">Arraste a alavanca e veja o que eu faço com um site parado no tempo 👉</p></div>
+  <div class="ba-wrap rv" id="baWrap">
+    <!-- DEPOIS (fundo, moderno) -->
+    <div class="ba-panel ba-depois">
+      <div class="ba-site">
+        <div class="ba-nav2"><span class="ba-logo2">🚀 SuaEmpresa</span><span class="ba-menu2"><i></i><i></i><i></i></span></div>
+        <div class="ba-hero2">
+          <div class="ba-orbita"><span class="ba-orb o1"></span><span class="ba-orb o2"></span><span class="ba-orb o3"></span></div>
+          <h4>Sua empresa em outro nível</h4>
+          <p>Design moderno, rápido e feito pra vender.</p>
+          <span class="ba-cta2">Fale conosco</span>
+        </div>
+        <div class="ba-cards2"><span></span><span></span><span></span></div>
+      </div>
+      <span class="ba-label lb-depois">DEPOIS ✨</span>
+    </div>
+    <!-- ANTES (por cima, recortado) -->
+    <div class="ba-panel ba-antes" id="baAntes">
+      <div class="ba-site ba-velho">
+        <div class="ba-nav1">☆ Bem-Vindo ao nosso Site!!! ☆</div>
+        <div class="ba-marq"><span>◄◄ EM CONSTRUÇÃO ►► VISITANTE Nº 000347 ◄◄ MELHOR VISUALIZADO EM 800x600 ►►</span></div>
+        <div class="ba-hero1">
+          <h4>SUAEMPRESA LTDA</h4>
+          <p>bem vindo ao nosso site clique nos links abaixo</p>
+          <u>» pagina inicial «<br>» produtos «<br>» fale conosco «</u>
+        </div>
+        <div class="ba-gif">🚧 📠 💾 🚧</div>
+      </div>
+      <span class="ba-label lb-antes">ANTES 🦖</span>
+    </div>
+    <!-- ALAVANCA -->
+    <div class="ba-handle" id="baHandle">
+      <div class="ba-linha"></div>
+      <div class="ba-botao">⟺</div>
+    </div>
+  </div>
+  <p class="ba-hint rv">💡 É esse salto que eu entrego: de "site de 2005" para experiência profissional que gera cliente.</p>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <div class="rv"><h2>Demos <span>ao vivo</span></h2><p class="sub2">Clique e teste — é assim que o seu projeto pode ficar</p></div>
+  <div class="grid g3">
+    <div class="card tilt rv"><span class="tag tag-demo">SISTEMA</span><h3>💰 FinFlow</h3><p>Gestão financeira: dashboard, transações e quitação de dívidas.</p><a class="go" href="demo-financeiro.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SISTEMA</span><h3>📦 Dashboard de Inventário</h3><p>Organização de equipamentos e materiais com alertas de estoque baixo.</p><a class="go" href="demo-inventario.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SISTEMA</span><h3>🎓 MatriTech Pro</h3><p>Matrículas com wizard, assinatura digital e dashboard.</p><a class="go" href="demo-cadastro-escolar.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SITE</span><h3>🦷 Clínica + Agendamento</h3><p>Site completo de clínica com agendamento online de consultas.</p><a class="go" href="demo-clinica.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SITE</span><h3>💪 Academia + Matrícula</h3><p>Site de academia com planos, depoimentos e matrícula online.</p><a class="go" href="demo-academia.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SITE</span><h3>🐶 Pet Shop + Catálogo</h3><p>Vitrine de produtos, carrinho e agendamento de banho e tosa.</p><a class="go" href="demo-petshop.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SITE</span><h3>🏠 Imobiliária + Busca</h3><p>Portal de imóveis com filtros inteligentes e captação de leads.</p><a class="go" href="demo-imobiliaria.html">Abrir demo →</a></div>
+    <div class="card tilt rv"><span class="tag tag-demo">SISTEMA</span><h3>📜 CertifiQ</h3><p>Gere um certificado real em PNG com código de validação.</p><a class="go" href="demo-certificados.html">Abrir demo →</a></div>
+  </div>
+</div></section>
+
+<section id="contato" class="contact"><div class="wrap rv">
+  <h2>Vamos tirar seu projeto <span>do papel?</span></h2>
+  <p class="sub2">Orçamento rápido, sem compromisso — respondo em até 24h</p>
+  <a class="btn btn-p" href="https://wa.me/5541991426973?text=Ol%C3%A1%20Elias!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank">💬 Chamar no WhatsApp</a>
+  <a class="btn btn-o" href="mailto:zeelias.gamers@gmail.com">✉️ E-mail</a>
+  <a class="btn btn-o" href="https://www.instagram.com/zeel1as/?hl=pt-br" target="_blank">📸 Instagram</a>
+</div></section>
+
+<footer>© 2026 Elias Dev — José Elias · Full Stack Developer · Curitiba/PR e região<br>
+<span style="font-size:.78rem">LinkedIn · GitHub @ZeZ1NN · Instagram @zeel1as</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== FUNDO 3D (Three.js): partículas + formas flutuantes ===== */
+(function(){
+ if(typeof THREE==='undefined')return;
+ const cv=document.getElementById('bg3d');
+ const rd=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+ rd.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new THREE.Scene();
+ const cm=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+ cm.position.z=16;
+ // partículas
+ const N=900,pos=new Float32Array(N*3);
+ for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*46;
+ const pg=new THREE.BufferGeometry();
+ pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x00e5ff,size:.06,transparent:true,opacity:.7}));
+ sc.add(pts);
+ // formas wireframe flutuantes
+ const shapes=[];
+ const geos=[new THREE.IcosahedronGeometry(1.6,0),new THREE.TorusGeometry(1.2,.38,10,26),new THREE.OctahedronGeometry(1.4,0),new THREE.TetrahedronGeometry(1.5,0),new THREE.TorusKnotGeometry(.9,.28,60,10)];
+ const cols=[0x00e5ff,0x7c4dff,0xff2ec4,0x00e5ff,0x7c4dff];
+ for(let i=0;i<5;i++){
+  const m=new THREE.Mesh(geos[i],new THREE.MeshBasicMaterial({color:cols[i],wireframe:true,transparent:true,opacity:.34}));
+  m.position.set((Math.random()-.5)*24,(Math.random()-.5)*14,(Math.random()-.5)*6-3);
+  m.userData={rx:.002+Math.random()*.004,ry:.003+Math.random()*.004,fy:Math.random()*Math.PI*2,fa:.004+Math.random()*.006};
+  shapes.push(m);sc.add(m);
+ }
+ let mx=0,my=0;
+ addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);});
+ function resize(){rd.setSize(innerWidth,innerHeight);cm.aspect=innerWidth/innerHeight;cm.updateProjectionMatrix();}
+ addEventListener('resize',resize);resize();
+ let t=0;
+ (function loop(){
+  requestAnimationFrame(loop);t+=.01;
+  pts.rotation.y+=.0006;pts.rotation.x+=.0002;
+  shapes.forEach(s=>{s.rotation.x+=s.userData.rx;s.rotation.y+=s.userData.ry;s.position.y+=Math.sin(t+s.userData.fy)*s.userData.fa;});
+  cm.position.x+=(mx*3-cm.position.x)*.04;
+  cm.position.y+=(-my*2-cm.position.y)*.04;
+  cm.lookAt(0,0,0);
+  rd.render(sc,cm);
+ })();
+})();
+/* ===== TILT 3D nos cards ===== */
+document.querySelectorAll('.tilt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`perspective(800px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-4px)`;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+ });
+ c.addEventListener('mouseleave',()=>{c.style.transform='';});
+});
+/* ===== ANTES/DEPOIS: alavanca arrastável ===== */
+(function(){
+ const wrap=document.getElementById('baWrap'),antes=document.getElementById('baAntes'),handle=document.getElementById('baHandle');
+ if(!wrap)return;
+ let pct=62;
+ function setPct(p){
+  pct=Math.max(2,Math.min(98,p));
+  antes.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+  handle.style.left=pct+'%';
+ }
+ function fromEvent(e){
+  const r=wrap.getBoundingClientRect();
+  const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  setPct(x/r.width*100);
+ }
+ let drag=false;
+ wrap.addEventListener('pointerdown',e=>{drag=true;fromEvent(e);});
+ addEventListener('pointermove',e=>{if(drag)fromEvent(e);});
+ addEventListener('pointerup',()=>drag=false);
+ wrap.addEventListener('touchstart',e=>{drag=true;fromEvent(e);},{passive:true});
+ wrap.addEventListener('touchmove',e=>{if(drag)fromEvent(e);},{passive:true});
+ addEventListener('touchend',()=>drag=false);
+ setPct(62);
+ /* animação de convite: mexe sozinha até o primeiro toque */
+ let auto=true,t=0;
+ wrap.addEventListener('pointerdown',()=>auto=false,{once:true});
+ (function idle(){
+  if(auto){t+=.02;setPct(62+Math.sin(t)*7);}
+  requestAnimationFrame(idle);
+ })();
+})();
+/* ===== REVEAL ao rolar ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

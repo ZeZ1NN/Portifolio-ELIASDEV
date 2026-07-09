@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinFlow — Gestão Financeira Pessoal | Elias Dev</title>
+<style>
+:root{--bg:#070b14;--card:#111a2e;--line:#1e2a45;--txt:#e6edf7;--mut:#8b9bb8;--c1:#00e5ff;--c2:#7c4dff;--ok:#2ee59d;--bad:#ff5470;--warn:#ffb547}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif}
+.top{background:linear-gradient(90deg,rgba(0,229,255,.12),rgba(124,77,255,.12));border-bottom:1px solid var(--line);padding:10px 20px;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top a{color:var(--c1);text-decoration:none;font-weight:700}
+.wrap{max-width:1050px;margin:0 auto;padding:26px 20px}
+h1{font-size:1.5rem;margin-bottom:4px}
+h1 span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:20px}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:9px 20px;border-radius:22px;cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s}
+.tab.on{border-color:var(--c1);color:var(--c1)}
+.view{display:none}.view.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{font-size:1.45rem}
+.stat span{display:block;color:var(--mut);font-size:.78rem;margin-bottom:4px}
+.g-ok{color:var(--ok)}.g-bad{color:var(--bad)}.g-c1{color:var(--c1)}.g-w{color:var(--warn)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.panel h2{font-size:1rem;margin-bottom:15px}
+form{display:grid;gap:12px}
+input,select{background:#0a1120;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--txt);font-size:.9rem}
+input:focus,select:focus{outline:none;border-color:var(--c1)}
+button{background:linear-gradient(90deg,var(--c1),var(--c2));border:none;border-radius:8px;padding:11px 20px;color:#050810;font-weight:800;cursor:pointer;font-size:.9rem}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:.84rem}
+.bar .lbl{width:105px;color:var(--mut)}
+.bar .track{flex:1;height:10px;background:#0a1120;border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .6s ease}
+.bar .val{width:90px;text-align:right;font-weight:700}
+/* fluxo mensal (mini colunas) */
+.fluxo{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}
+.mesq{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.colwrap{display:flex;gap:3px;align-items:flex-end;height:92px}
+.col{width:13px;border-radius:4px 4px 0 0}
+.col.r{background:var(--ok)}.col.d{background:var(--bad)}
+.mesq span{color:var(--mut);font-size:.7rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:.7rem;text-transform:uppercase}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.act{background:none;border:1px solid var(--line);color:var(--mut);padding:4px 9px;border-radius:6px;cursor:pointer;font-size:.75rem}
+.act:hover{border-color:var(--bad);color:var(--bad)}
+.divida{margin-bottom:18px}
+.divida .head{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.divida .head b{color:var(--txt)}
+.divida .meta{color:var(--mut);font-size:.78rem;margin-top:4px}
+.pgbtn{background:none;border:1px solid var(--ok);color:var(--ok);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:.76rem;font-weight:700;margin-left:8px}
+.pgbtn:hover{background:rgba(46,229,157,.1)}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span>💰 <b>DEMO</b> — FinFlow · Gestão Financeira Pessoal (dados fictícios)</span><a href="index.html">← Voltar ao portfólio</a></div>
+<div class="wrap">
+<h1>Fin<span>Flow</span></h1>
+<p class="sub">Dashboard, transações e <b>quitação de dívidas</b> com progresso visual — versão demo do sistema real.</p>
+
+<div class="tabs">
+  <span class="tab on" data-v="dash">📊 Dashboard</span>
+  <span class="tab" data-v="trans">💸 Transações</span>
+  <span class="tab" data-v="div">🎯 Dívidas</span>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view on" id="v-dash">
+  <div class="stats">
+    <div class="stat"><span>Receitas do mês</span><b class="g-ok" id="stR">R$ 0</b></div>
+    <div class="stat"><span>Despesas do mês</span><b class="g-bad" id="stD">R$ 0</b></div>
+    <div class="stat"><span>Saldo</span><b class="g-c1" id="stS">R$ 0</b></div>
+    <div class="stat"><span>Total em dívidas</span><b class="g-w" id="stDiv">R$ 0</b></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h2>📈 Fluxo mensal (receita × despesa)</h2>
+      <div class="fluxo" id="fluxo"></div>
+    </div>
+    <div class="panel"><h2>🧩 Despesas por categoria</h2><div id="graf"></div></div>
+  </div>
+  <div class="panel"><h2>🕑 Últimas transações</h2>
+    <table><thead><tr><th>Descrição</th><th>Categoria</th><th>Valor</th></tr></thead><tbody id="tbUlt"></tbody></table>
+  </div>
+</div>
+
+<!-- TRANSACOES -->
+<div class="view" id="v-trans">
+  <div class="cols">
+    <div class="panel">
+      <h2>➕ Nova transação</h2>
+      <form id="f">
+        <input id="desc" placeholder="Descrição (ex: Salário, Mercado...)" required>
+        <input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required>
+        <select id="tipo"><option value="r">Receita</option><option value="d">Despesa</option></select>
+        <select id="cat">
+          <option>Salário</option><option>Freelance</option><option>Moradia</option><option>Alimentação</option>
+          <option>Transporte</option><option>Lazer</option><option>Saúde</option><option>Outros</option>
+        </select>
+        <button type="submit">Lançar</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>📋 Histórico completo</h2>
+      <table><thead><tr><th>Descrição</th><th>Categoria</th><th>Valor</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDAS -->
+<div class="view" id="v-div">
+  <div class="cols">
+    <div class="panel">
+      <h2>➕ Nova dívida</h2>
+      <form id="fd">
+        <input id="dNome" placeholder="Nome (ex: Cartão, Financiamento...)" required>
+        <input id="dTotal" type="number" min="1" placeholder="Valor total (R$)" required>
+        <input id="dPago" type="number" min="0" placeholder="Já pago (R$)" value="0">
+        <button type="submit">Adicionar dívida</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>🎯 Quitação de dívidas</h2>
+      <div id="divs"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+let lanc=[
+ {d:"Salário",c:"Salário",v:3500,t:"r"},
+ {d:"Freela site pet shop",c:"Freelance",v:1200,t:"r"},
+ {d:"Aluguel",c:"Moradia",v:1100,t:"d"},
+ {d:"Mercado do mês",c:"Alimentação",v:680,t:"d"},
+ {d:"Combustível",c:"Transporte",v:320,t:"d"},
+ {d:"Plano de saúde",c:"Saúde",v:210,t:"d"},
+ {d:"Cinema + pizza",c:"Lazer",v:140,t:"d"}
+];
+let dividas=[
+ {n:"Cartão de crédito",t:2400,p:1550},
+ {n:"Financiamento moto",t:9800,p:4200},
+ {n:"Empréstimo estudos",t:3600,p:3240}
+];
+const meses=[[4200,3100],[4400,3600],[3900,3300],[4700,3200],[4700,2450]];
+const fmt=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2});
+const fmt0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ document.getElementById('v-'+t.dataset.v).classList.add('on');
+}));
+function render(){
+ const r=lanc.filter(l=>l.t==='r').reduce((s,l)=>s+l.v,0);
+ const d=lanc.filter(l=>l.t==='d').reduce((s,l)=>s+l.v,0);
+ stR.textContent=fmt0(r);stD.textContent=fmt0(d);stS.textContent=fmt0(r-d);
+ stDiv.textContent=fmt0(dividas.reduce((s,x)=>s+(x.t-x.p),0));
+ const cats={};lanc.filter(l=>l.t==='d').forEach(l=>cats[l.c]=(cats[l.c]||0)+l.v);
+ const max=Math.max(...Object.values(cats),1);
+ graf.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+  `<div class="bar"><span class="lbl">${c}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span class="val">${fmt0(v)}</span></div>`).join('');
+ const nomes=['Mar','Abr','Mai','Jun','Jul'];
+ const mm=Math.max(...meses.flat());
+ fluxo.innerHTML=meses.map((m,i)=>{
+  const rr=i===4?r:m[0],dd=i===4?d:m[1];
+  return `<div class="mesq"><div class="colwrap"><div class="col r" style="height:${rr/mm*90}px"></div><div class="col d" style="height:${dd/mm*90}px"></div></div><span>${nomes[i]}</span></div>`;
+ }).join('');
+ tb.innerHTML=lanc.map((l,i)=>
+  `<tr><td>${l.d}</td><td>${l.c}</td><td class="${l.t==='r'?'pos':'neg'}">${l.t==='r'?'+':'−'} ${fmt(l.v)}</td>
+  <td><button class="act" onclick="rm(${i})">Excluir</button></td></tr>`).join('');
+ tbUlt.innerHTML=lanc.slice(0,5).map(l=>
+  `<tr><td>${l.d}</td><td>${l.c}</td><td class="${l.t==='r'?'pos':'neg'}">${l.t==='r'?'+':'−'} ${fmt(l.v)}</td></tr>`).join('');
+ divs.innerHTML=dividas.map((x,i)=>{
+  const pct=Math.min(100,Math.round(x.p/x.t*100));
+  return `<div class="divida"><div class="head"><b>${x.n}</b><span>${pct}% quitado ${pct<100?`<button class="pgbtn" onclick="pagar(${i})">+ R$ 200</button>`:'🎉'}</span></div>
+   <div class="track" style="height:12px;background:#0a1120;border-radius:6px;overflow:hidden"><div class="fill" style="width:${pct}%;height:100%;background:linear-gradient(90deg,${pct===100?'var(--ok),var(--ok)':'var(--c1),var(--c2)'})"></div></div>
+   <div class="meta">${fmt0(x.p)} pagos de ${fmt0(x.t)} — faltam ${fmt0(x.t-x.p)}</div></div>`;
+ }).join('');
+}
+function rm(i){lanc.splice(i,1);render();}
+function pagar(i){dividas[i].p=Math.min(dividas[i].t,dividas[i].p+200);render();}
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ lanc.unshift({d:desc.value,c:cat.value,v:parseFloat(valor.value),t:tipo.value});
+ e.target.reset();render();
+});
+document.getElementById('fd').addEventListener('submit',e=>{
+ e.preventDefault();
+ dividas.push({n:dNome.value,t:parseFloat(dTotal.value),p:parseFloat(dPago.value)||0});
+ e.target.reset();render();
+});
+render();
+</script>
+</body>
+</html>

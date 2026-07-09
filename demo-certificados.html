@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CertifiQ — Emissor Automático de Certificados | Elias Dev</title>
+<style>
+:root{--bg:#070b14;--card:#111a2e;--line:#1e2a45;--txt:#e6edf7;--mut:#8b9bb8;--c1:#00e5ff;--c2:#7c4dff;--ok:#2ee59d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif}
+.top{background:linear-gradient(90deg,rgba(0,229,255,.12),rgba(124,77,255,.12));border-bottom:1px solid var(--line);padding:10px 20px;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top a{color:var(--c1);text-decoration:none;font-weight:700}
+.wrap{max-width:1050px;margin:0 auto;padding:28px 20px}
+h1{font-size:1.5rem;margin-bottom:4px}
+h1 span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.9rem;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+.panel h2{font-size:1rem;margin-bottom:14px}
+form{display:grid;gap:12px}
+input,select{background:#0a1120;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--txt);font-size:.9rem}
+input:focus,select:focus{outline:none;border-color:var(--c1)}
+button{background:linear-gradient(90deg,var(--c1),var(--c2));border:none;border-radius:8px;padding:11px 20px;color:#050810;font-weight:800;cursor:pointer;font-size:.9rem;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.btn2{background:none;border:1px solid var(--c1);color:var(--c1)}
+canvas{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.6px}
+.cod{font-family:monospace;color:var(--c1);font-weight:700}
+.hint{color:var(--mut);font-size:.8rem;margin-top:10px}
+.lote{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--mut);font-size:.85rem;cursor:pointer;transition:.2s}
+.lote:hover{border-color:var(--c1);color:var(--c1)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--card);border:1px solid var(--ok);color:var(--ok);padding:13px 20px;border-radius:10px;font-weight:700;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span>📜 <b>DEMO</b> — CertifiQ · Emissor de Certificados (gera PNG de verdade!)</span><a href="index.html">← Voltar ao portfólio</a></div>
+<div class="wrap">
+<h1>Certifi<span>Q</span> — Emissor Automático</h1>
+<p class="sub">Cada certificado sai com <b>código único de validação</b> e entra no registro automático — como no sistema real, que também emite em lote a partir de planilhas.</p>
+
+<div class="cols">
+<div>
+  <div class="panel">
+    <h2>🖊️ Emitir certificado</h2>
+    <form id="f">
+      <input id="nome" placeholder="Nome do participante" value="Maria Oliveira Santos">
+      <select id="curso">
+        <option>Informática Completa|40 horas</option>
+        <option>Soldagem Profissional|120 horas</option>
+        <option>Programação CNC|80 horas</option>
+        <option>Operador de Empilhadeira|32 horas</option>
+        <option>Mecânica Industrial|160 horas</option>
+        <option>Elétrica e Automação|100 horas</option>
+      </select>
+      <select id="cor">
+        <option value="#0d47a1">Azul clássico</option>
+        <option value="#4a148c">Roxo premium</option>
+        <option value="#1b5e20">Verde institucional</option>
+        <option value="#b71c1c">Vermelho formal</option>
+      </select>
+      <button type="submit">⚡ Gerar certificado</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>📦 Emissão em lote</h2>
+    <div class="lote" onclick="lote()">📄 Simular importação de planilha<br><small>(no sistema real: envia .xlsx/.csv e sai tudo em PDF)</small></div>
+  </div>
+</div>
+
+<div>
+  <canvas id="cv" width="1400" height="990"></canvas>
+  <div class="actions">
+    <button id="baixar">⬇️ Baixar PNG</button>
+    <button class="btn2" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</div>
+</div>
+
+<div class="panel">
+  <h2>🗂️ Registro de certificados emitidos</h2>
+  <table><thead><tr><th>Código</th><th>Participante</th><th>Curso</th><th>Data</th></tr></thead><tbody id="tb"></tbody></table>
+  <p class="hint">No sistema real, o registro fica salvo em planilha organizada, com busca por código para validar autenticidade.</p>
+</div>
+</div>
+<div class="toast" id="toast">✓ Lote de 12 certificados emitido!</div>
+
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let registros=[];
+function codigo(){
+ const d=new Date();
+ return 'CQ-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+}
+function gerar(){
+ const nome=document.getElementById('nome').value||'Nome do Participante';
+ const [curso,carga]=document.getElementById('curso').value.split('|');
+ const cor=document.getElementById('cor').value;
+ const cod=codigo();
+ const data=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+ const W=cv.width,H=cv.height;
+ ctx.fillStyle='#fdfcf7';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=cor;ctx.lineWidth=18;ctx.strokeRect(40,40,W-80,H-80);
+ ctx.lineWidth=3;ctx.strokeRect(72,72,W-144,H-144);
+ ctx.fillStyle=cor;
+ ctx.beginPath();ctx.moveTo(40,40);ctx.lineTo(300,40);ctx.lineTo(40,300);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(W-40,H-40);ctx.lineTo(W-300,H-40);ctx.lineTo(W-40,H-300);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#c9a227';ctx.beginPath();ctx.arc(W-190,190,58,0,7);ctx.fill();
+ ctx.fillStyle='#fdfcf7';ctx.font='bold 44px Georgia';ctx.textAlign='center';ctx.fillText('★',W-190,206);
+ ctx.textAlign='center';
+ ctx.font='bold 92px Georgia';ctx.fillStyle=cor;ctx.fillText('CERTIFICADO',W/2,250);
+ ctx.font='34px Georgia';ctx.fillStyle='#555';ctx.fillText('Certificamos que',W/2,360);
+ ctx.font='italic bold 68px Georgia';ctx.fillStyle='#222';ctx.fillText(nome,W/2,468);
+ ctx.strokeStyle='#c9a227';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-420,498);ctx.lineTo(W/2+420,498);ctx.stroke();
+ ctx.font='34px Georgia';ctx.fillStyle='#555';ctx.fillText('concluiu com aproveitamento o curso de',W/2,575);
+ ctx.font='bold 52px Georgia';ctx.fillStyle=cor;ctx.fillText(curso,W/2,655);
+ ctx.font='34px Georgia';ctx.fillStyle='#555';ctx.fillText(`carga horária: ${carga}`,W/2,722);
+ ctx.font='30px Georgia';ctx.fillText(`Curitiba/PR, ${data}`,W/2,808);
+ ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-200,878);ctx.lineTo(W/2+200,878);ctx.stroke();
+ ctx.font='26px Georgia';ctx.fillStyle='#333';ctx.fillText('Coordenação — Centro de Treinamento (fictício)',W/2,912);
+ ctx.font='bold 24px monospace';ctx.fillStyle='#888';ctx.fillText(`Validação: ${cod}`,W/2,H-58);
+ registros.unshift({c:cod,n:nome,cu:curso,d:new Date().toLocaleDateString('pt-BR')});
+ renderReg();
+}
+function renderReg(){
+ document.getElementById('tb').innerHTML=registros.slice(0,8).map(r=>
+  `<tr><td class="cod">${r.c}</td><td><b>${r.n}</b></td><td>${r.cu}</td><td>${r.d}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--mut)">Nenhum certificado ainda — gere o primeiro!</td></tr>';
+}
+function lote(){
+ const nomes=['Ana Paula Ferreira','Bruno Cardoso','Carla Mendes','Diego Rocha','Elisa Prado','Fábio Teixeira','Gabriela Luz','Hugo Santana','Iris Campos','João Vitor Melo','Karen Dias','Leonardo Brito'];
+ const cursos=['Soldagem Profissional','Programação CNC','Informática Completa','Operador de Empilhadeira'];
+ nomes.forEach(n=>registros.unshift({c:codigo(),n,cu:cursos[Math.floor(Math.random()*cursos.length)],d:new Date().toLocaleDateString('pt-BR')}));
+ renderReg();
+ const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();gerar();});
+document.getElementById('baixar').addEventListener('click',()=>{
+ const a=document.createElement('a');a.download='certificado-certifiq.png';a.href=cv.toDataURL('image/png');a.click();
+});
+gerar();
+</script>
+</body>
+</html>

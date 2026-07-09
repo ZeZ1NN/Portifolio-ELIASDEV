@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto ProTec — Escola Técnica e Inovação</title>
+<style>
+:root{--p:#1a3a8f;--p2:#2f5fd0;--ac:#f4a300;--bg:#f6f8fc;--txt:#1e2743;--mut:#5f6b8a;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.demo{background:var(--p);color:#cfd9f5;text-align:center;padding:8px;font-size:.82rem}
+.demo a{color:var(--ac);font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(26,58,143,.08);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;color:var(--p);font-size:1.2rem}
+.logo span{color:var(--ac)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem}
+nav ul a{color:var(--txt);text-decoration:none}
+nav ul a:hover{color:var(--p2)}
+nav a.cta{background:var(--ac);color:#3a2800;padding:9px 20px;border-radius:8px;text-decoration:none;font-weight:800;font-size:.88rem;transition:.25s}
+nav a.cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(244,163,0,.35)}
+/* HERO */
+.hero{position:relative;padding:88px 22px;background:linear-gradient(120deg,#12296b,#1a3a8f 60%,#24479f);color:#fff;overflow:hidden;text-align:center}
+.hero .grade{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;animation:gmove 16s linear infinite}
+@keyframes gmove{to{background-position:44px 44px}}
+.hero .eng{position:absolute;font-size:3.2rem;opacity:.14;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .inner{position:relative;max-width:660px;margin:0 auto}
+.hero .selo{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:.78rem;font-weight:700;padding:7px 18px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--ac)}
+.hero p{color:#c4d1f0;margin-bottom:30px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--ac);color:#3a2800;padding:14px 34px;border-radius:10px;text-decoration:none;font-weight:800;transition:.25s;margin:4px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(244,163,0,.4)}
+.btn.o{background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:.7s ease}
+.rv.on{opacity:1;transform:none}
+section{padding:64px 0}
+h2{text-align:center;color:var(--p);font-size:1.75rem;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:38px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
+.num{background:var(--w);border-radius:14px;padding:24px 12px;box-shadow:0 4px 16px rgba(26,58,143,.07)}
+.num b{font-size:2rem;color:var(--p)}
+.num span{display:block;color:var(--mut);font-size:.84rem}
+/* trilhas/cursos */
+.cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.curso{background:var(--w);border-radius:16px;padding:26px;box-shadow:0 4px 16px rgba(26,58,143,.07);transition:.3s;border-top:4px solid transparent}
+.curso:hover{transform:translateY(-6px);border-top-color:var(--ac);box-shadow:0 16px 36px rgba(26,58,143,.14)}
+.curso .ico{font-size:2.1rem;display:inline-block;transition:.3s}
+.curso:hover .ico{transform:scale(1.2) rotate(-6deg)}
+.curso h3{font-size:1.02rem;margin:10px 0 4px;color:var(--p)}
+.curso p{color:var(--mut);font-size:.86rem;margin-bottom:12px}
+.curso .meta{display:flex;gap:12px;font-size:.76rem;color:var(--mut);margin-bottom:12px}
+.curso a{color:var(--p2);text-decoration:none;font-weight:800;font-size:.86rem}
+.curso a:hover{color:var(--ac)}
+/* infra */
+.infra{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.inf{background:linear-gradient(150deg,#eef2fb,#e2e9f8);border-radius:16px;padding:26px;text-align:center;transition:.3s}
+.inf:hover{transform:translateY(-5px)}
+.inf .ico{font-size:2.2rem}
+.inf h3{color:var(--p);font-size:1rem;margin:8px 0 4px}
+.inf p{color:var(--mut);font-size:.85rem}
+/* depoimentos */
+.deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.dep{background:var(--w);border-radius:16px;padding:26px;box-shadow:0 4px 16px rgba(26,58,143,.07)}
+.dep .stars{color:var(--ac)}
+.dep p{color:var(--mut);font-size:.9rem;font-style:italic;margin:10px 0 12px}
+.dep .quem{font-weight:700;font-size:.86rem;color:var(--p)}
+/* visita */
+.visita{background:linear-gradient(120deg,#12296b,#1a3a8f);border-radius:20px;padding:44px;text-align:center;color:#fff}
+.visita h2{color:#fff}
+.visita p{color:#c4d1f0;max-width:520px;margin:8px auto 24px}
+.visita form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.visita input{flex:1;min-width:200px;border:none;border-radius:10px;padding:13px 16px;font-size:.92rem}
+.visita button{background:var(--ac);color:#3a2800;border:none;border-radius:10px;padding:13px 26px;font-weight:800;cursor:pointer;font-size:.92rem;transition:.25s}
+.visita button:hover{transform:translateY(-2px)}
+.okv{display:none;color:#ffe9b3;font-weight:700;margin-top:14px}
+footer{background:#12296b;color:#c4d1f0;text-align:center;padding:26px;font-size:.85rem;margin-top:36px}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">🏭 DEMO criada por <b>Elias Dev</b> — site de escola técnica fictícia · <a href="index.html">ver portfólio</a></div>
+<nav><div class="wrap">
+  <span class="logo">⚙️ Instituto <span>ProTec</span></span>
+  <ul><li><a href="#cursos">Cursos</a></li><li><a href="#infra">Estrutura</a></li><li><a href="#depoimentos">Alunos</a></li><li><a href="#visita">Visite</a></li></ul>
+  <a class="cta" href="#visita">Quero estudar aqui</a>
+</div></nav>
+
+<header class="hero">
+  <div class="grade"></div>
+  <span class="eng" style="top:12%;left:6%">⚙️</span>
+  <span class="eng" style="bottom:14%;right:8%;animation-duration:20s">⚙️</span>
+  <div class="inner">
+    <span class="selo">🎓 Formação técnica com foco em empregabilidade</span>
+    <h1>Trilhas que conectam <span>teoria, prática e emprego</span></h1>
+    <p>Cursos técnicos e profissionalizantes nas áreas industrial, logística e administrativa — com laboratórios de verdade e parceria com empresas da região.</p>
+    <a class="btn" href="#cursos">🔧 Ver cursos</a>
+    <a class="btn o" href="#visita">Agendar visita</a>
+  </div>
+</header>
+
+<section style="padding-top:44px"><div class="wrap">
+  <div class="nums rv">
+    <div class="num"><b data-n="2800">0</b><span>alunos formados</span></div>
+    <div class="num"><b data-n="11">0</b><span>cursos ativos</span></div>
+    <div class="num"><b data-n="35">0</b><span>empresas parceiras</span></div>
+    <div class="num"><b data-n="87">0</b><span>% empregabilidade</span></div>
+  </div>
+</div></section>
+
+<section id="cursos"><div class="wrap">
+  <div class="rv"><h2>Nossas trilhas de formação</h2><p class="sub">Do chão de fábrica ao escritório — escolha a sua</p></div>
+  <div class="cursos">
+    <div class="curso rv"><div class="ico">🔩</div><h3>Mecânica Industrial</h3><p>Manutenção, ajustagem e leitura de desenho técnico.</p><div class="meta"><span>⏱ 12 meses</span><span>🌙 noite</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">🔥</div><h3>Soldagem Profissional</h3><p>Eletrodo, MIG/MAG e TIG com prática em bancada.</p><div class="meta"><span>⏱ 8 meses</span><span>🌙 noite</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">🖥️</div><h3>Programação CNC</h3><p>Torno e centro de usinagem comandados por código.</p><div class="meta"><span>⏱ 6 meses</span><span>☀️ manhã</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">🏗️</div><h3>Operador de Empilhadeira</h3><p>Certificação com aulas práticas e reciclagem.</p><div class="meta"><span>⏱ 2 meses</span><span>📅 sábados</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">⚡</div><h3>Elétrica e Automação</h3><p>Comandos elétricos, CLP e instalações industriais.</p><div class="meta"><span>⏱ 10 meses</span><span>🌙 noite</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">📦</div><h3>Assistente de Logística</h3><p>Estoque, expedição e sistemas de gestão (WMS).</p><div class="meta"><span>⏱ 5 meses</span><span>☀️ manhã</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">📋</div><h3>Assistente Administrativo</h3><p>Rotinas de escritório, planilhas e atendimento.</p><div class="meta"><span>⏱ 5 meses</span><span>🌙 noite</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">💻</div><h3>Informática Completa</h3><p>Do zero ao pacote office avançado + ferramentas web.</p><div class="meta"><span>⏱ 6 meses</span><span>📅 sábados</span></div><a href="#visita">Saiba mais →</a></div>
+    <div class="curso rv"><div class="ico">🎯</div><h3>Assistente de Qualidade</h3><p>Metrologia, inspeção e ferramentas da qualidade.</p><div class="meta"><span>⏱ 6 meses</span><span>🌙 noite</span></div><a href="#visita">Saiba mais →</a></div>
+  </div>
+</div></section>
+
+<section id="infra" style="background:#eef2fb"><div class="wrap">
+  <div class="rv"><h2>Estrutura de verdade</h2><p class="sub">Você aprende fazendo, não só assistindo</p></div>
+  <div class="infra">
+    <div class="inf rv"><div class="ico">🏭</div><h3>Laboratórios industriais</h3><p>Bancadas de solda, usinagem e elétrica com equipamentos reais.</p></div>
+    <div class="inf rv"><div class="ico">💻</div><h3>Salas de informática</h3><p>Computadores atualizados e softwares usados pelo mercado.</p></div>
+    <div class="inf rv"><div class="ico">🤝</div><h3>Encaminhamento</h3><p>Parcerias com empresas da região para estágio e emprego.</p></div>
+    <div class="inf rv"><div class="ico">📜</div><h3>Certificação</h3><p>Certificados reconhecidos com código de validação.</p></div>
+  </div>
+</div></section>
+
+<section id="depoimentos"><div class="wrap">
+  <div class="rv"><h2>Quem estudou, recomenda</h2><p class="sub">Histórias de quem mudou de carreira</p></div>
+  <div class="deps">
+    <div class="dep rv"><div class="stars">★★★★★</div><p>Fiz solda à noite enquanto trabalhava. Antes de formar já estava empregado numa metalúrgica parceira.</p><div class="quem">Anderson L. — Soldagem Profissional</div></div>
+    <div class="dep rv"><div class="stars">★★★★★</div><p>O curso de CNC me tirou da linha de produção e me levou pra programação de máquinas. Salário dobrou.</p><div class="quem">Marcia P. — Programação CNC</div></div>
+    <div class="dep rv"><div class="stars">★★★★★</div><p>Professores que vieram da indústria, laboratório top. Aprendi mais em 6 meses do que em anos.</p><div class="quem">Vinícius R. — Elétrica e Automação</div></div>
+  </div>
+</div></section>
+
+<section id="visita"><div class="wrap rv">
+  <div class="visita">
+    <h2>Visite a escola e descubra sua trilha</h2>
+    <p>Deixe seu WhatsApp e nossa equipe agenda um tour pelos laboratórios com você.</p>
+    <form id="fv">
+      <input id="vTel" placeholder="Seu WhatsApp com DDD" required>
+      <button type="submit">Agendar visita</button>
+    </form>
+    <div class="okv" id="okv">✅ Recebido! Vamos te chamar pra agendar o melhor horário.</div>
+  </div>
+</div></section>
+
+<footer>Instituto ProTec (fictício) · Av. Industrial, 1000 — Região de Curitiba/PR<br>Site demo por <b>Elias Dev</b> — quer um igual? WhatsApp (41) 99142-6973</footer>
+
+<script>
+document.getElementById('fv').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('okv').style.display='block';
+ e.target.style.display='none';
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(en=>{
+ if(!en.isIntersecting)return;
+ en.target.querySelectorAll('[data-n]').forEach(el=>{
+  const alvo=+el.dataset.n;let v=0;const p=Math.max(1,Math.floor(alvo/60));
+  const iv=setInterval(()=>{v+=p;if(v>=alvo){v=alvo;clearInterval(iv);}el.textContent=v.toLocaleString('pt-BR');},20);
+ });
+ io2.unobserve(en.target);
+}),{threshold:.4});
+document.querySelectorAll('.nums').forEach(el=>io2.observe(el));
+</script>
+</body>
+</html>

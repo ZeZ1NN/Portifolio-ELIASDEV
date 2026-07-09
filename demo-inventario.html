@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo — Dashboard de Inventário | Elias Dev</title>
+<style>
+:root{--bg:#070b14;--card:#111a2e;--line:#1e2a45;--txt:#e6edf7;--mut:#8b9bb8;--c1:#00e5ff;--c2:#7c4dff;--ok:#2ee59d;--warn:#ffb547;--bad:#ff5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif}
+.top{background:linear-gradient(90deg,rgba(0,229,255,.12),rgba(124,77,255,.12));border-bottom:1px solid var(--line);padding:10px 20px;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top a{color:var(--c1);text-decoration:none;font-weight:700}
+.wrap{max-width:1050px;margin:0 auto;padding:28px 20px}
+h1{font-size:1.5rem;margin-bottom:4px}
+.sub{color:var(--mut);font-size:.9rem;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font-size:1.6rem;color:var(--c1)}
+.stat.warn b{color:var(--warn)}.stat.bad b{color:var(--bad)}
+.stat span{display:block;color:var(--mut);font-size:.8rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+.panel h2{font-size:1.05rem;margin-bottom:16px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+input,select{background:#0a1120;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--txt);font-size:.9rem}
+input:focus,select:focus{outline:none;border-color:var(--c1)}
+button{background:linear-gradient(90deg,var(--c1),var(--c2));border:none;border-radius:8px;padding:11px 20px;color:#050810;font-weight:800;cursor:pointer;font-size:.9rem}
+.filters{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.chip{background:#0a1120;border:1px solid var(--line);color:var(--mut);padding:7px 16px;border-radius:20px;cursor:pointer;font-size:.8rem;font-weight:700}
+.chip.on{border-color:var(--c1);color:var(--c1)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:.73rem;text-transform:uppercase}
+.badge{padding:3px 10px;border-radius:20px;font-size:.74rem;font-weight:700}
+.b-ok{background:rgba(46,229,157,.12);color:var(--ok)}
+.b-w{background:rgba(255,181,71,.12);color:var(--warn)}
+.b-b{background:rgba(255,84,112,.12);color:var(--bad)}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{padding:2px 10px;font-size:.9rem;background:#0a1120;border:1px solid var(--line);color:var(--txt);border-radius:6px}
+.qty button:hover{border-color:var(--c1)}
+@media(max-width:700px){table{font-size:.76rem}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<div class="top"><span>📦 <b>DEMO</b> — Dashboard de Equipamentos e Materiais (dados fictícios)</span><a href="index.html">← Voltar ao portfólio</a></div>
+<div class="wrap">
+<h1>Inventário — Oficina Central</h1>
+<p class="sub">Controle equipamentos e materiais com alertas automáticos de estoque. Use os botões +/− pra movimentar.</p>
+
+<div class="stats">
+  <div class="stat"><b id="stI">0</b><span>itens cadastrados</span></div>
+  <div class="stat"><b id="stU">0</b><span>unidades em estoque</span></div>
+  <div class="stat warn"><b id="stB">0</b><span>estoque baixo</span></div>
+  <div class="stat bad"><b id="stZ">0</b><span>esgotados</span></div>
+</div>
+
+<div class="panel">
+  <h2>➕ Novo item</h2>
+  <form id="f">
+    <input id="nome" placeholder="Nome do item" required>
+    <select id="cat"><option>Equipamento</option><option>Material</option><option>Ferramenta</option><option>EPI</option></select>
+    <input id="qtd" type="number" min="0" placeholder="Quantidade" required>
+    <input id="min" type="number" min="0" placeholder="Estoque mínimo" required>
+    <input id="local" placeholder="Localização (ex: Prateleira A2)">
+    <button type="submit">Adicionar</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>📋 Itens</h2>
+  <div class="filters" id="filters">
+    <span class="chip on" data-f="Todos">Todos</span>
+    <span class="chip" data-f="Equipamento">Equipamentos</span>
+    <span class="chip" data-f="Material">Materiais</span>
+    <span class="chip" data-f="Ferramenta">Ferramentas</span>
+    <span class="chip" data-f="EPI">EPIs</span>
+  </div>
+  <table>
+    <thead><tr><th>Item</th><th>Categoria</th><th>Local</th><th>Qtd</th><th>Status</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+</div>
+
+<script>
+let itens=[
+ {n:"Notebook Dell i5",c:"Equipamento",l:"Sala TI",q:4,m:2},
+ {n:"Projetor Epson",c:"Equipamento",l:"Armário B1",q:1,m:1},
+ {n:"Cabo HDMI 2m",c:"Material",l:"Gaveta C3",q:12,m:5},
+ {n:"Papel A4 (resma)",c:"Material",l:"Almoxarifado",q:3,m:6},
+ {n:"Furadeira Bosch",c:"Ferramenta",l:"Bancada 2",q:2,m:1},
+ {n:"Capacete de segurança",c:"EPI",l:"Vestiário",q:0,m:4},
+ {n:"Luva térmica (par)",c:"EPI",l:"Vestiário",q:8,m:4}
+];
+let filtro="Todos";
+function status(i){return i.q===0?['Esgotado','b-b']:i.q<=i.m?['Estoque baixo','b-w']:['OK','b-ok'];}
+function render(){
+ const list=itens.filter(i=>filtro==="Todos"||i.c===filtro);
+ tb.innerHTML=list.map(i=>{
+  const idx=itens.indexOf(i);const [s,cls]=status(i);
+  return `<tr><td><b>${i.n}</b></td><td>${i.c}</td><td>${i.l||'-'}</td>
+  <td><span class="qty"><button onclick="mov(${idx},-1)">−</button><b>${i.q}</b><button onclick="mov(${idx},1)">+</button></span></td>
+  <td><span class="badge ${cls}">${s}</span></td></tr>`;}).join('');
+ stI.textContent=itens.length;
+ stU.textContent=itens.reduce((s,i)=>s+i.q,0);
+ stB.textContent=itens.filter(i=>i.q>0&&i.q<=i.m).length;
+ stZ.textContent=itens.filter(i=>i.q===0).length;
+}
+function mov(i,d){itens[i].q=Math.max(0,itens[i].q+d);render();}
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ itens.unshift({n:nome.value,c:cat.value,l:local.value,q:parseInt(qtd.value),m:parseInt(min.value)});
+ e.target.reset();render();
+});
+document.getElementById('filters').addEventListener('click',e=>{
+ if(!e.target.dataset.f)return;
+ filtro=e.target.dataset.f;
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));
+ render();
+});
+render();
+</script>
+</body>
+</html>

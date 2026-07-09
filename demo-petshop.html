@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuMiau Pet Shop — Produtos, Banho & Tosa com agendamento</title>
+<style>
+:root{--p:#7c4dff;--p2:#9c6bff;--bg:#faf8ff;--txt:#2d2440;--mut:#7a6f92;--w:#fff;--ac:#ffb300}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.demo{background:var(--p);color:#fff;text-align:center;padding:8px;font-size:.82rem}
+.demo a{color:#ffd54f;font-weight:700}
+.wrap{max-width:1050px;margin:0 auto;padding:0 22px}
+nav{background:rgba(255,255,255,.93);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(124,77,255,.1);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;color:var(--p);font-size:1.25rem}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem}
+nav ul a{color:var(--txt);text-decoration:none}
+nav ul a:hover{color:var(--p)}
+nav a.cta{background:var(--p);color:#fff;padding:9px 20px;border-radius:24px;text-decoration:none;font-weight:700;font-size:.88rem;transition:.25s}
+nav a.cta:hover{background:var(--p2);transform:translateY(-2px)}
+/* HERO com patinhas animadas */
+.hero{position:relative;text-align:center;padding:86px 22px 70px;background:linear-gradient(160deg,#efe9ff,var(--bg));overflow:hidden}
+.paw{position:absolute;font-size:2rem;opacity:.14;animation:pfloat 7s ease-in-out infinite;pointer-events:none}
+@keyframes pfloat{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-24px) rotate(10deg)}}
+.hero .inner{position:relative;max-width:620px;margin:0 auto}
+.hero .selo{display:inline-block;background:#fff;border:1px solid #e2d9f7;color:var(--p);font-size:.78rem;font-weight:800;padding:7px 18px;border-radius:20px;margin-bottom:18px;box-shadow:0 3px 12px rgba(124,77,255,.1)}
+.hero h1{font-size:clamp(1.9rem,5vw,2.9rem);color:var(--p);margin-bottom:12px;line-height:1.15}
+.hero p{color:var(--mut);margin-bottom:28px;font-size:1.03rem}
+.btn{display:inline-block;background:var(--p);color:#fff;padding:13px 32px;border-radius:28px;text-decoration:none;font-weight:700;transition:.25s;margin:4px}
+.btn:hover{background:var(--p2);transform:translateY(-3px);box-shadow:0 10px 26px rgba(124,77,255,.3)}
+.btn.alt{background:var(--ac);color:#3d2c00}
+.btn.alt:hover{background:#ffc233}
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:.7s ease}
+.rv.on{opacity:1;transform:none}
+section{padding:62px 0}
+h2{text-align:center;color:var(--p);font-size:1.75rem;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:36px}
+/* numeros */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
+.num{background:var(--w);border-radius:14px;padding:22px 12px;box-shadow:0 4px 16px rgba(124,77,255,.08)}
+.num b{font-size:1.9rem;color:var(--p)}
+.num span{display:block;color:var(--mut);font-size:.84rem}
+/* filtros catálogo */
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--w);border:1.5px solid #e2d9f7;color:var(--mut);padding:8px 18px;border-radius:22px;cursor:pointer;font-size:.84rem;font-weight:700;transition:.25s}
+.chip.on,.chip:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px)}
+/* produtos */
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.prod{background:var(--w);border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(124,77,255,.08);transition:.3s;position:relative;overflow:hidden}
+.prod:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 16px 36px rgba(124,77,255,.18)}
+.prod .off{position:absolute;top:12px;right:-30px;background:var(--ac);color:#3d2c00;font-size:.68rem;font-weight:900;padding:4px 34px;transform:rotate(38deg)}
+.prod .ico{font-size:2.8rem;display:inline-block;transition:.3s}
+.prod:hover .ico{transform:scale(1.2) rotate(8deg)}
+.prod h3{font-size:1rem;margin:10px 0 2px}
+.prod .de{color:#b6aecb;font-size:.78rem;text-decoration:line-through}
+.prod .preco{color:var(--p);font-weight:800;font-size:1.2rem;margin-bottom:12px}
+.prod button{background:var(--p);color:#fff;border:none;padding:9px 22px;border-radius:20px;font-weight:700;cursor:pointer;font-size:.85rem;transition:.25s}
+.prod button:hover{background:var(--p2);transform:scale(1.06)}
+.cart{position:fixed;bottom:20px;right:20px;background:var(--p);color:#fff;padding:14px 22px;border-radius:30px;font-weight:800;box-shadow:0 8px 24px rgba(124,77,255,.4);font-size:.95rem;z-index:30;transition:.25s}
+.cart.bump{transform:scale(1.15)}
+/* serviços */
+.servs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.serv{background:var(--w);border-radius:16px;padding:26px;text-align:center;box-shadow:0 4px 16px rgba(124,77,255,.08);transition:.3s}
+.serv:hover{transform:translateY(-5px)}
+.serv .ico{font-size:2rem}
+.serv h3{margin:8px 0 4px;font-size:1rem}
+.serv p{color:var(--mut);font-size:.86rem}
+.serv .preco{color:var(--p);font-weight:800;margin-top:8px}
+/* depoimentos */
+.deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.dep{background:var(--w);border-radius:16px;padding:26px;box-shadow:0 4px 16px rgba(124,77,255,.08)}
+.dep .stars{color:var(--ac)}
+.dep p{color:var(--mut);font-size:.9rem;font-style:italic;margin:10px 0 12px}
+.dep .quem{font-weight:700;font-size:.86rem}
+/* agenda */
+.agenda{background:var(--w);border-radius:18px;padding:32px;max-width:540px;margin:0 auto;box-shadow:0 10px 30px rgba(124,77,255,.14)}
+form{display:grid;gap:13px}
+input,select{border:1.5px solid #e2d9f7;border-radius:9px;padding:12px 14px;font-size:.92rem;background:#fdfcff;transition:.2s}
+input:focus,select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(124,77,255,.12)}
+form button{background:var(--p);color:#fff;border:none;border-radius:9px;padding:14px;font-weight:800;font-size:1rem;cursor:pointer;transition:.25s}
+form button:hover{background:var(--p2);transform:translateY(-2px)}
+.ok{display:none;text-align:center;padding:24px 8px}
+.ok .big{font-size:2.6rem}
+.ok h3{color:var(--p);margin:8px 0}
+.ok p{color:var(--mut);font-size:.9rem}
+footer{background:var(--p);color:#e8dfff;text-align:center;padding:26px;font-size:.85rem;margin-top:36px}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">🐾 DEMO criada por <b>Elias Dev</b> — seu pet shop pode vender online · <a href="index.html">ver portfólio</a></div>
+<nav><div class="wrap">
+  <span class="logo">🐶 AuMiau Pet</span>
+  <ul><li><a href="#loja">Loja</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#depoimentos">Clientes</a></li></ul>
+  <a class="cta" href="#banho">Agendar banho</a>
+</div></nav>
+
+<header class="hero">
+  <span class="paw" style="top:12%;left:6%">🐾</span>
+  <span class="paw" style="top:28%;right:8%;animation-delay:1.2s">🐾</span>
+  <span class="paw" style="bottom:16%;left:16%;animation-delay:2.4s">🐾</span>
+  <span class="paw" style="bottom:26%;right:20%;animation-delay:3.1s">🦴</span>
+  <div class="inner">
+    <span class="selo">🚚 Entrega grátis na região em compras acima de R$ 99</span>
+    <h1>Tudo que seu pet ama, num só lugar</h1>
+    <p>Rações premium, brinquedos, acessórios e o melhor banho & tosa da região — com agendamento online e lembrete no WhatsApp.</p>
+    <a class="btn" href="#loja">🛍️ Ver produtos</a>
+    <a class="btn alt" href="#banho">🛁 Agendar banho & tosa</a>
+  </div>
+</header>
+
+<section style="padding-top:40px"><div class="wrap">
+  <div class="nums rv">
+    <div class="num"><b data-n="3500">0</b><span>pets atendidos</span></div>
+    <div class="num"><b data-n="800">0</b><span>produtos em estoque</span></div>
+    <div class="num"><b data-n="7">0</b><span>anos de carinho</span></div>
+    <div class="num"><b>4.9★</b><span>avaliação no Google</span></div>
+  </div>
+</div></section>
+
+<section id="loja"><div class="wrap">
+  <div class="rv"><h2>Nossa lojinha</h2><p class="sub">Filtre por categoria e monte seu carrinho</p></div>
+  <div class="filtros rv" id="filtros">
+    <span class="chip on" data-c="Todos">Todos</span>
+    <span class="chip" data-c="Cães">🐶 Cães</span>
+    <span class="chip" data-c="Gatos">🐱 Gatos</span>
+    <span class="chip" data-c="Higiene">🧴 Higiene</span>
+  </div>
+  <div class="prods" id="prods"></div>
+</div></section>
+
+<section id="servicos" style="background:#f3eeff"><div class="wrap">
+  <div class="rv"><h2>Serviços de estética pet</h2><p class="sub">Profissionais apaixonados por bichos, produtos hipoalergênicos</p></div>
+  <div class="servs">
+    <div class="serv rv"><div class="ico">🛁</div><h3>Banho completo</h3><p>Shampoo neutro, secagem e perfume.</p><div class="preco">a partir de R$ 45</div></div>
+    <div class="serv rv"><div class="ico">✂️</div><h3>Banho + Tosa</h3><p>Tosa na máquina ou tesoura, do jeitinho que você pedir.</p><div class="preco">a partir de R$ 75</div></div>
+    <div class="serv rv"><div class="ico">🪥</div><h3>Tosa higiênica</h3><p>Higiene das patinhas, barriga e região íntima.</p><div class="preco">a partir de R$ 35</div></div>
+    <div class="serv rv"><div class="ico">💅</div><h3>Corte de unhas</h3><p>Rápido, seguro e sem estresse pro seu pet.</p><div class="preco">R$ 20</div></div>
+  </div>
+</div></section>
+
+<section id="depoimentos"><div class="wrap">
+  <div class="rv"><h2>Tutores que confiam</h2><p class="sub">Quem deixa o pet com a gente, volta sempre</p></div>
+  <div class="deps">
+    <div class="dep rv"><div class="stars">★★★★★</div><p>A Mel sai de lá cheirosa e feliz toda semana. O lembrete no WhatsApp é mão na roda!</p><div class="quem">Amanda C. — tutora da Mel 🐩</div></div>
+    <div class="dep rv"><div class="stars">★★★★★</div><p>Melhor preço de ração premium da região e ainda entregam em casa no mesmo dia.</p><div class="quem">Roberto F. — tutor do Thor 🐕</div></div>
+    <div class="dep rv"><div class="stars">★★★★★</div><p>Meu gato odiava banho até conhecer a equipe da AuMiau. Cuidado e paciência de verdade.</p><div class="quem">Camila V. — tutora do Simba 🐈</div></div>
+  </div>
+</div></section>
+
+<section id="banho" style="background:#f3eeff"><div class="wrap">
+  <div class="rv"><h2>Agendar banho & tosa</h2><p class="sub">Escolha o dia e receba a confirmação na hora</p></div>
+  <div class="agenda rv">
+    <form id="f">
+      <input id="tutor" placeholder="Seu nome" required>
+      <input id="tel" placeholder="WhatsApp com DDD" required>
+      <input id="pet" placeholder="Nome do pet" required>
+      <select id="porte" required>
+        <option value="">Porte do pet...</option><option>Pequeno</option><option>Médio</option><option>Grande</option>
+      </select>
+      <select id="serv" required>
+        <option value="">Serviço...</option><option>Banho — R$ 45</option><option>Banho + Tosa — R$ 75</option><option>Tosa higiênica — R$ 35</option><option>Corte de unhas — R$ 20</option>
+      </select>
+      <input id="data" type="date" required>
+      <button type="submit">Confirmar agendamento</button>
+    </form>
+    <div class="ok" id="ok">
+      <div class="big">🐾</div>
+      <h3>Agendado com sucesso!</h3>
+      <p id="okmsg"></p>
+      <p style="margin-top:10px">Confirmação enviada no WhatsApp. Au au! 🧡</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="cart" id="cart">🛒 0 itens</div>
+<footer>AuMiau Pet Shop (fictício) · Av. Exemplo, 789 — Fazenda Rio Grande/PR<br>Site demo por <b>Elias Dev</b> — quer um igual? WhatsApp (41) 99142-6973</footer>
+
+<script>
+const produtos=[
+ {n:"Ração Premium 15kg",p:189.90,de:219.90,c:"Cães",e:"🦴",off:true},
+ {n:"Brinquedo mordedor",p:29.90,c:"Cães",e:"🧸"},
+ {n:"Caminha macia G",p:119.90,c:"Cães",e:"🛏️"},
+ {n:"Arranhador torre",p:149.90,de:179.90,c:"Gatos",e:"🐱",off:true},
+ {n:"Ração castrados 10kg",p:159.90,c:"Gatos",e:"🐟"},
+ {n:"Varinha com penas",p:19.90,c:"Gatos",e:"🪶"},
+ {n:"Shampoo neutro 500ml",p:24.90,c:"Higiene",e:"🧴"},
+ {n:"Kit escova + perfume",p:44.90,c:"Higiene",e:"🪮"},
+ {n:"Roupinha de inverno",p:59.90,c:"Cães",e:"🎽"}
+];
+let filtro="Todos",n=0;
+const fmt=v=>'R$ '+v.toFixed(2).replace('.',',');
+function renderProds(){
+ document.getElementById('prods').innerHTML=produtos
+  .filter(p=>filtro==="Todos"||p.c===filtro)
+  .map((p,i)=>`<div class="prod rv on">${p.off?'<span class="off">OFERTA</span>':''}
+   <div class="ico">${p.e}</div><h3>${p.n}</h3>
+   ${p.de?`<div class="de">${fmt(p.de)}</div>`:''}
+   <div class="preco">${fmt(p.p)}</div>
+   <button onclick="add()">Adicionar 🛒</button></div>`).join('');
+}
+function add(){
+ n++;const c=document.getElementById('cart');
+ c.textContent=`🛒 ${n} ${n===1?'item':'itens'}`;
+ c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),200);
+}
+document.getElementById('filtros').addEventListener('click',e=>{
+ if(!e.target.dataset.c)return;
+ filtro=e.target.dataset.c;
+ document.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('on',ch===e.target));
+ renderProds();
+});
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new Date(data.value+'T12:00').toLocaleDateString('pt-BR');
+ okmsg.textContent=`${tutor.value}, o ${serv.value.split(' — ')[0].toLowerCase()} do ${pet.value} está marcado para ${d}.`;
+ e.target.style.display='none';
+ document.getElementById('ok').style.display='block';
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(en=>{
+ if(!en.isIntersecting)return;
+ en.target.querySelectorAll('[data-n]').forEach(el=>{
+  const alvo=+el.dataset.n;let v=0;const p=Math.max(1,Math.floor(alvo/60));
+  const iv=setInterval(()=>{v+=p;if(v>=alvo){v=alvo;clearInterval(iv);}el.textContent=v.toLocaleString('pt-BR');},20);
+ });
+ io2.unobserve(en.target);
+}),{threshold:.4});
+document.querySelectorAll('.nums').forEach(el=>io2.observe(el));
+renderProds();
+</script>
+</body>
+</html>
